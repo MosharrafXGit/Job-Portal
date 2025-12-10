@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: jobportal
+    
+  datasource:
+    username: jobportal  
+    password: jobportal
+    url: jdbc:mysql://localhost:3306/dbjobportal
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  thymeleaf:
+    cache: false
+logging:
+  level:
+    org.thymeleaf: DEBUG
+
