@@ -1,5 +1,6 @@
 package com.portal.jobportal.entity;
 
+import java.io.Serializable;
 import java.util.Date;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -17,7 +18,7 @@ import jakarta.validation.constraints.NotEmpty;
 
 @Entity
 @Table(name="users")
-public class Users {
+public class Users implements Serializable {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,7 +37,7 @@ public class Users {
 	private Date registrationDate;
 	
 	@ManyToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name= "userTypeId" , referencedColumnName = "userTypeId")
+	@JoinColumn(name = "user_type_id")
 	private UsersType userTypeId;
 
 	public Users() {

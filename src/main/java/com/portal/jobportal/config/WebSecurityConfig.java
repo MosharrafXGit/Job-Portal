@@ -42,6 +42,7 @@ public class WebSecurityConfig {
 	        "/css/**",
 	        "/js/**",
 	        "/images/**",
+	        "/uploads/**",
 	        "/vendor/**",
 	        "/summernote/**",
 	        "/*.css",

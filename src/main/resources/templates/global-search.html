@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Search Results - HotDevJobs</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="background: var(--light-bg);">
+<!-- Navbar -->
+<nav class="top-navbar">
+    <a href="/" class="brand" style="text-decoration: none;">hotdevjobs<span>.com</span></a>
+    <div class="nav-right">
+        <a href="/login" class="btn-logout" style="background: var(--accent); border-color: var(--accent);"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+        <a href="/register" class="btn-logout">Register</a>
+    </div>
+</nav>
+
+<div style="max-width: 850px; margin: 2rem auto; padding: 0 1rem;">
+    <!-- Search Form -->
+    <div class="card-custom mb-4">
+        <form th:action="@{/global-search/}" method="get">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold">Job Title / Keyword</label>
+                    <input type="text" class="form-control" name="job" th:value="${job}" placeholder="e.g. Java Developer"/>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold">Location</label>
+                    <input type="text" class="form-control" name="location" th:value="${location}" placeholder="e.g. New York"/>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn-primary-custom" style="padding: 12px;"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Results Count -->
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+        <span th:if="${jobPost != null}" th:text="${jobPost.size() + ' results found'}">Results</span>
+    </p>
+
+    <!-- Results -->
+    <div class="card-custom">
+        <th:block th:if="${jobPost != null && !jobPost.isEmpty()}">
+            <th:block th:each="job : ${jobPost}">
+                <div class="job-row" onclick="window.location.href='/login'">
+                    <div class="row align-items-center">
+                        <div class="col-md-5">
+                            <strong style="color: var(--primary);" th:text="${job.jobTitle}">Title</strong>
+                            <small class="d-block" style="color: var(--text-muted);" th:text="${job.jobCompanyId?.name}">Company</small>
+                        </div>
+                        <div class="col-md-4">
+                            <span style="color: var(--text-muted); font-size: 0.88rem;">
+                                <i class="fas fa-map-marker-alt me-1" style="color: var(--accent);"></i>
+                                <span th:text="${job.jobLocationId?.city + ', ' + job.jobLocationId?.state}">Location</span>
+                            </span>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <span class="tag tag-blue" th:if="${job.jobType != null}" th:text="${job.jobType}">Type</span>
+                        </div>
+                    </div>
+                </div>
+            </th:block>
+        </th:block>
+
+        <div th:if="${jobPost == null || jobPost.isEmpty()}" class="empty-state">
+            <div class="icon"><i class="fas fa-search"></i></div>
+            <h4>No results found</h4>
+            <p>Try different keywords or a broader location.</p>
+        </div>
+    </div>
+
+    <p class="text-center mt-4" style="color: var(--text-muted); font-size: 0.9rem;">
+        <a href="/login" style="color: var(--accent); font-weight: 600;">Log in</a> to apply for jobs and save favorites.
+    </p>
+</div>
+
+<script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

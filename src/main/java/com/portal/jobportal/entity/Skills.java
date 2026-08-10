@@ -1,18 +1,13 @@
 package com.portal.jobportal.entity;
 
-import org.hibernate.annotations.ManyToAny;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "skills")
 public class Skills {
 	
 	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	
 	private String name;
@@ -26,6 +21,8 @@ public class Skills {
 	
 	
 	
+
+	public Skills() {}
 
 	public Skills(int id, String name, String experienceLevel, String yearsOfExperience,
 			JobSeekerProfile jobSeekerProfile) {

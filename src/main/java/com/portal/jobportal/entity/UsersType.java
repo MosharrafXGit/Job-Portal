@@ -1,5 +1,6 @@
 package com.portal.jobportal.entity;
 
+import java.io.Serializable;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -13,7 +14,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "users_type")
-public class UsersType {
+public class UsersType implements Serializable {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)

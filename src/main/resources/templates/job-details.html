@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${job.jobTitle + ' - HotDevJobs'}">Job Details</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="top-navbar">
+    <a th:href="@{/dashboard/}" class="brand" style="text-decoration: none;">hotdevjobs<span>.com</span></a>
+    <ul class="nav-links">
+        <li sec:authorize="hasAuthority('Job Seeker')"><a th:href="@{/dashboard/}"><i class="fas fa-search"></i> Find Jobs</a></li>
+        <li sec:authorize="hasAuthority('Job Seeker')"><a th:href="@{/saved-jobs/}"><i class="fas fa-bookmark"></i> Saved</a></li>
+        <li sec:authorize="hasAuthority('Recruiter')"><a th:href="@{/dashboard/}"><i class="fas fa-briefcase"></i> My Jobs</a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+    </div>
+</nav>
+
+<div style="max-width: 850px; margin: 2rem auto; padding: 0 1rem;">
+    <!-- Back Link -->
+    <a th:href="@{/dashboard/}" style="color: var(--text-muted); font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 1rem;">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <!-- Job Header Card -->
+    <div class="card-custom mb-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+                <h2 style="color: var(--primary); font-weight: 700; margin-bottom: 0.25rem;" th:text="${job.jobTitle}">Title</h2>
+                <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 0.5rem;" th:text="${job.jobCompanyId?.name}">Company</p>
+                <p style="color: var(--text-muted); margin: 0;">
+                    <i class="fas fa-map-marker-alt me-1" style="color: var(--accent);"></i>
+                    <span th:text="${job.jobLocationId?.city + ', ' + job.jobLocationId?.state + ', ' + job.jobLocationId?.country}">Location</span>
+                </p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <span class="tag tag-blue" th:if="${job.jobType != null}" th:text="${job.jobType}">Type</span>
+                <span class="tag tag-orange" th:if="${job.remote != null}" th:text="${job.remote}">Remote</span>
+                <span class="tag tag-purple" th:if="${job.experienceLevel != null}" th:text="${job.experienceLevel}">Level</span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-3 pt-3" style="border-top: 1px solid #f0f4f8;">
+            <span th:if="${job.salary != null && !job.salary.isEmpty()}" style="font-size: 0.9rem; color: #22543d; font-weight: 600;">
+                <i class="fas fa-dollar-sign me-1"></i> <span th:text="${job.salary}">Salary</span>
+            </span>
+            <span style="font-size: 0.88rem; color: var(--text-muted);">
+                <i class="far fa-clock me-1"></i> Posted <span th:text="${#dates.format(job.postedDate, 'MMM dd, yyyy')}">Date</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex gap-2 mb-4 flex-wrap" sec:authorize="hasAuthority('Job Seeker')">
+        <form th:if="${!isApplied}" th:action="@{/job-details-apply/apply/{id}(id=${job.jobPostId})}" method="post">
+            <button type="submit" class="btn-primary-custom" style="width: auto;">
+                <i class="fas fa-paper-plane"></i> Apply Now
+            </button>
+        </form>
+        <span th:if="${isApplied}" class="btn-primary-custom" style="width: auto; background: #22543d; cursor: default;">
+            <i class="fas fa-check-circle"></i> Applied
+        </span>
+
+        <form th:if="${!isSaved}" th:action="@{/job-details-apply/save/{id}(id=${job.jobPostId})}" method="post">
+            <button type="submit" class="btn-secondary-custom">
+                <i class="fas fa-bookmark"></i> Save Job
+            </button>
+        </form>
+        <span th:if="${isSaved}" class="btn-outline-custom" style="cursor: default; color: var(--accent); border-color: var(--accent);">
+            <i class="fas fa-bookmark"></i> Saved
+        </span>
+    </div>
+
+    <!-- Description -->
+    <div class="form-section">
+        <h5><i class="fas fa-file-alt me-2" style="color: var(--accent);"></i>Job Description</h5>
+        <div th:utext="${job.descriptionOfJob}" style="line-height: 1.8; color: #4a5568; white-space: pre-wrap;"></div>
+    </div>
+
+    <!-- Candidates (Recruiter) -->
+    <div class="form-section" sec:authorize="hasAuthority('Recruiter')">
+        <h5><i class="fas fa-users me-2" style="color: var(--accent);"></i>Candidates (<span th:text="${candidates.size()}">0</span>)</h5>
+        <div th:if="${candidates.isEmpty()}" class="empty-state" style="padding: 2rem;">
+            <div class="icon"><i class="fas fa-user-friends"></i></div>
+            <p>No candidates have applied yet.</p>
+        </div>
+        <div th:unless="${candidates.isEmpty()}">
+            <th:block th:each="app : ${candidates}">
+                <div class="job-row">
+                    <div class="row align-items-center">
+                        <div class="col-md-4"><strong th:text="${app.userId.firstName + ' ' + app.userId.lastName}">Name</strong></div>
+                        <div class="col-md-4"><span style="color: var(--text-muted);" th:text="${app.userId.city + ', ' + app.userId.state}">Location</span></div>
+                        <div class="col-md-4 text-end"><span style="font-size: 0.82rem; color: var(--text-muted);">Applied <span th:text="${#dates.format(app.applyDate, 'MMM dd')}">Date</span></span></div>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

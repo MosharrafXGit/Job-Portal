@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Post New Job - HotDevJobs</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="top-navbar">
+    <a th:href="@{/dashboard/}" class="brand" style="text-decoration: none;">hotdevjobs<span>.com</span></a>
+    <ul class="nav-links">
+        <li><a th:href="@{/dashboard/}"><i class="fas fa-briefcase"></i> My Jobs</a></li>
+        <li><a th:href="@{/dashboard/add}" class="active"><i class="fas fa-plus-circle"></i> Post Job</a></li>
+        <li><a th:href="@{/recruiter-profile/}"><i class="fas fa-user-cog"></i> Account</a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+    </div>
+</nav>
+
+<div style="max-width: 720px; margin: 2rem auto; padding: 0 1rem;">
+    <div class="page-header">
+        <div>
+            <h2><i class="fas fa-plus-circle me-2" style="color: var(--accent);"></i>Post a New Job</h2>
+            <span class="subtitle">Fill in the details below to create a job listing</span>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <form th:action="@{/dashboard/add}" th:object="${jobPostActivity}" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Job Title *</label>
+                <input type="text" class="form-control" th:field="*{jobTitle}" placeholder="e.g. Senior Java Developer" required/>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Company Name *</label>
+                <input type="text" class="form-control" name="companyName" placeholder="e.g. TechCorp Inc." required/>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">City *</label>
+                    <input type="text" class="form-control" name="city" placeholder="City" required/>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">State *</label>
+                    <input type="text" class="form-control" name="state" placeholder="State" required/>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Country *</label>
+                    <input type="text" class="form-control" name="country" placeholder="Country" required/>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Job Type</label>
+                    <select class="form-control" th:field="*{jobType}">
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Work Mode</label>
+                    <select class="form-control" th:field="*{remote}">
+                        <option value="On-site">On-site</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Experience</label>
+                    <select class="form-control" th:field="*{experienceLevel}">
+                        <option value="Entry">Entry Level</option>
+                        <option value="Mid">Mid Level</option>
+                        <option value="Senior">Senior</option>
+                        <option value="Lead">Lead / Manager</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Salary (optional)</label>
+                <input type="text" class="form-control" th:field="*{salary}" placeholder="e.g. $80,000 - $120,000"/>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Job Description *</label>
+                <textarea class="form-control" th:field="*{descriptionOfJob}" rows="8" required
+                          placeholder="Describe the role, responsibilities, requirements, and benefits..."></textarea>
+            </div>
+
+            <div class="d-flex gap-3">
+                <button type="submit" class="btn-primary-custom" style="width: auto;">
+                    <i class="fas fa-paper-plane"></i> Publish Job
+                </button>
+                <a th:href="@{/dashboard/}" class="btn-outline-custom" style="display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

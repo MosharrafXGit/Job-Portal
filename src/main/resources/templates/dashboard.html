@@ -1,156 +1,220 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+<html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8"/>
-    <title>Dashboard</title>
-    <meta charset="utf-8"/>
-    <meta http-equiv="x-ua-compatible" content="ie=edge"/>
-    <meta name="description" content=""/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-
-    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/styles.css}"/>
-    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css} "/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dashboard - HotDevJobs</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
     <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
-
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
-<header class="navbar navbar-expand-lg navbar-dark">
-    <label class="mt-2 ms-5 font-weight-bold h5"
-    ><a th:href="@{/dashboard/}">hotdevjobs</a
-    ><span class="logo_com font-weight-bold h5" style="color: white">
-          .com</span
-    ></label
-    >
-    <button
-            class="navbar-toggler"
-            type="button"
-            data-toggle="collapse"
-            data-target="#navbarTogglerDemo02"
-            aria-controls="navbarTogglerDemo02"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-    >
-        <span class="navbar-toggler-icon"></span>
+
+<!-- Top Navbar -->
+<nav class="top-navbar">
+    <a th:href="@{/dashboard/}" class="brand" style="text-decoration: none;">hotdevjobs<span>.com</span></a>
+
+    <ul class="nav-links">
+        <!-- Job Seeker Nav -->
+        <li sec:authorize="hasAuthority('Job Seeker')"><a th:href="@{/dashboard/}" class="active"><i class="fas fa-search"></i> Find Jobs</a></li>
+        <li sec:authorize="hasAuthority('Job Seeker')"><a th:href="@{/saved-jobs/}"><i class="fas fa-bookmark"></i> Saved</a></li>
+        <li sec:authorize="hasAuthority('Job Seeker')"><a th:href="@{/job-seeker-profile/}"><i class="fas fa-user"></i> Profile</a></li>
+
+        <!-- Recruiter Nav -->
+        <li sec:authorize="hasAuthority('Recruiter')"><a th:href="@{/dashboard/}" class="active"><i class="fas fa-briefcase"></i> My Jobs</a></li>
+        <li sec:authorize="hasAuthority('Recruiter')"><a th:href="@{/dashboard/add}"><i class="fas fa-plus-circle"></i> Post Job</a></li>
+        <li sec:authorize="hasAuthority('Recruiter')"><a th:href="@{/recruiter-profile/}"><i class="fas fa-user-cog"></i> Account</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <span class="user-info">
+            <i class="fas fa-user-circle me-1"></i>
+            <span th:if="${user.firstName != null && user.lastName != null}" th:text="${user.firstName + ' ' + user.lastName}"></span>
+            <span th:unless="${user.firstName != null && user.lastName != null}" th:text="${username}"></span>
+        </span>
+        <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+    </div>
+
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+        <i class="fas fa-bars"></i>
     </button>
+</nav>
 
-    <div class="collapse navbar-collapse" id="navbarToggler">
-        <ul class="navbar-nav m-auto mt-2 mt-lg-0">
-
-            <li class="nav-item active">
-                <a sec:authorize="hasAuthority('Job Seeker')" class="nav-link" th:href="@{/dashboard/}"
-                ><i class="fas fa-search"></i>Search for Jobs</a
-                >
-            </li>
-            <li class="nav-item ">
-                <a sec:authorize="hasAuthority('Job Seeker')" class="nav-link" th:href="@{/saved-jobs/}">
-                    <i class="fa-solid fa-eye"></i>View Saved Jobs</a>
-            </li>
-            <li class="nav-item ">
-                <a sec:authorize="hasAuthority('Job Seeker')" class="nav-link" th:href="@{/job-seeker-profile/}">
-                    <i class="fa-solid fa-pencil"></i>Edit Profile</a>
-            </li>
-
-            <li class="nav-item ">
-                <a sec:authorize="hasAuthority('Recruiter')" class="nav-link" th:href="@{/dashboard/add}"
-                ><i class="fa-solid fa-file-circle-plus"></i>Post New Job</a
-                >
-            </li>
-            <li class="nav-item active">
-                <a sec:authorize="hasAuthority('Recruiter')" class="nav-link" th:href="@{/dashboard/}"
-                > <i class="fa-solid fa-eye"></i>View Your Jobs</a
-                >
-            </li>
-            <li class="nav-item ">
-                <a sec:authorize="hasAuthority('Recruiter')" class="nav-link" th:href="@{/recruiter-profile/}"
-                > <i class="fa-solid fa-pencil"></i>Edit Account</a
-                >
-            </li>
-
-        </ul>
-        <label th:if="${user.firstName != null && user.lastName != null}"
-               th:text="${user.firstName+' '+user.lastName}"
-               class="nav-item nav-link px-2 me-3">
-        </label>
-
-        <label th:unless="${user.firstName != null && user.lastName != null}" th:text="${username}"
-               class="nav-item nav-link px-2 me-3"></label>
-
-        <button class="myBtn-light me-5" onclick="window.location.href='/logout'">Logout</button>
-    </div>
-</header>
-
-<section class="section">
-    <div class="sidenav px-5">
-    </div>
-    <article>
-        <div class="box" sec:authorize="hasAuthority('Recruiter')">
-            <h1 class="primary-title">Recruiter Dashboard</h1>
+<!-- Dashboard Content -->
+<div class="dashboard-wrapper">
+    <!-- Sidebar - Job Seeker Filters -->
+    <aside class="sidebar" sec:authorize="hasAuthority('Job Seeker')">
+        <div class="filter-section">
+            <div class="sidebar-title">Employment Type</div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="ft"/><label class="form-check-label" for="ft">Full-time</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="pt"/><label class="form-check-label" for="pt">Part-time</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="ct"/><label class="form-check-label" for="ct">Contract</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="rm"/><label class="form-check-label" for="rm">Remote</label></div>
         </div>
-        <div class="box mt-3">
-            <label class="large-label px-3 mb-3" sec:authorize="hasAuthority('Job Seeker')">Search Results</label>
-            <th:block th:each="jobPost:${jobPost}">
-                <a
-                        th:href="@{/job-details-apply/{id}(id=${jobPost.jobPostId})}"
-                        style="text-decoration: none; color: black"
-                >
-                   <div class="job-row"
-     th:onclick="|window.location.href='/job-details-apply/${jobPost.jobPostId}'|">
+        <div class="filter-section">
+            <div class="sidebar-title">Experience Level</div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="entry"/><label class="form-check-label" for="entry">Entry Level</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="mid"/><label class="form-check-label" for="mid">Mid Level</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="sr"/><label class="form-check-label" for="sr">Senior</label></div>
+        </div>
+        <div class="filter-section">
+            <div class="sidebar-title">Date Posted</div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="date" id="any" checked/><label class="form-check-label" for="any">Any time</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="date" id="today"/><label class="form-check-label" for="today">Today</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="date" id="week"/><label class="form-check-label" for="week">This week</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="date" id="month"/><label class="form-check-label" for="month">This month</label></div>
+        </div>
+    </aside>
 
-                        <div class="row">
-                            <div class="col-md-4">
-                                <label class="job-title text-left">
-                                    [[${jobPost.jobTitle}]]
-                                    <span
-                                            class="title-span"
-                                            sec:authorize="hasAuthority('Recruiter')"
-                                            th:text="'('+ @{${jobPost.totalCandidates}}+' Candidates Applied)'"
-                                    >(xx candidates applied)</span
-                                    >
-                                    <span
-                                            class="title-span"
-                                            sec:authorize="hasAuthority('Job Seeker')"
-                                            th:if="${jobPost.isActive == true}"
-                                    >(Applied)</span
-                                    >
-                                    <span
-                                            class="title-span"
-                                            sec:authorize="hasAuthority('Job Seeker')"
-                                            th:if="${jobPost.isSaved == true}"
-                                    >(Saved)</span
-                                    >
-                                </label>
+    <!-- Sidebar - Recruiter Stats -->
+    <aside class="sidebar" sec:authorize="hasAuthority('Recruiter')">
+        <div class="sidebar-title">Quick Stats</div>
+        <div class="stat-box">
+            <div class="stat-value">--</div>
+            <div class="stat-label">Active Listings</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">--</div>
+            <div class="stat-label">Total Applications</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">--</div>
+            <div class="stat-label">This Week</div>
+        </div>
+        <div class="filter-section" style="margin-top: 2rem;">
+            <a th:href="@{/dashboard/add}" class="btn-primary-custom" style="width: 100%; text-decoration: none;">
+                <i class="fas fa-plus"></i> Post New Job
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Recruiter Header -->
+        <div sec:authorize="hasAuthority('Recruiter')">
+            <div class="profile-banner">
+                <div class="avatar">
+                    <span th:if="${user.firstName != null}" th:text="${user.firstName.substring(0,1)}">R</span>
+                    <span th:unless="${user.firstName != null}">R</span>
+                </div>
+                <div class="info">
+                    <h3 th:if="${user.firstName != null}" th:text="${user.firstName + ' ' + user.lastName}">Recruiter</h3>
+                    <h3 th:unless="${user.firstName != null}">Welcome, Recruiter!</h3>
+                    <p th:if="${user.company != null}"><i class="fas fa-building me-1"></i> <span th:text="${user.company}">Company</span></p>
+                    <p th:unless="${user.company != null}">Complete your profile to get started</p>
+                </div>
+            </div>
+            <div class="page-header">
+                <div>
+                    <h2>Your Job Postings</h2>
+                    <span class="subtitle">Manage your active listings</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Seeker Header -->
+        <div sec:authorize="hasAuthority('Job Seeker')">
+            <!-- Profile Completion Prompt -->
+            <div class="profile-completion" th:if="${user.firstName == null}">
+                <div style="color: var(--accent); font-size: 1.5rem;"><i class="fas fa-user-circle"></i></div>
+                <div class="progress-info" style="flex: 1;">
+                    <h6><i class="fas fa-lightbulb me-1" style="color: #ff9f1c;"></i> Complete your profile to stand out!</h6>
+                    <p>Add your name, skills, and resume so recruiters can find you.</p>
+                    <div class="progress-bar-custom mt-2">
+                        <div class="fill" style="width: 20%;"></div>
+                    </div>
+                </div>
+                <a th:href="@{/job-seeker-profile/}" class="btn-outline-custom" style="font-size: 0.82rem; padding: 8px 14px; white-space: nowrap;">
+                    <i class="fas fa-pencil-alt me-1"></i> Complete Profile
+                </a>
+            </div>
+
+            <div class="page-header">
+                <div>
+                    <h2><i class="fas fa-fire me-2" style="color: var(--accent);"></i>Available Jobs</h2>
+                    <span class="subtitle">Browse the latest opportunities</span>
+                </div>
+                <div class="info-badge">
+                    <i class="fas fa-bolt"></i> Updated in real-time
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Listings -->
+        <th:block th:if="${jobPost != null && !jobPost.isEmpty()}">
+            <div class="jobs-grid">
+                <th:block th:each="job : ${jobPost}">
+                    <div class="job-card" th:onclick="|window.location.href='/job-details-apply/${job.jobPostId}'|">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title" th:text="${job.jobTitle}">Software Engineer</div>
+                                <div class="job-company" th:text="${job.jobCompanyId?.name}">Company</div>
                             </div>
-                            <div class="col-md-4 text-center">
-                                <label
-                                        th:text="${jobPost.jobLocationId.city+', '+ jobPost.jobLocationId.state}"
-                                >
-                                    City State</label
-                                >
-                            </div>
-                            <div class="col-md-4 text-right">
-                                <label th:text="@{${jobPost.jobCompanyId.name}}"
-                                >Recruiter Company Name</label
-                                >
+                            <div>
+                                <span class="badge-applied" th:if="${job.isActive}" sec:authorize="hasAuthority('Job Seeker')">Applied</span>
+                                <span class="badge-saved" th:if="${job.isSaved}" sec:authorize="hasAuthority('Job Seeker')">Saved</span>
                             </div>
                         </div>
+                        <div class="job-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span th:text="${job.jobLocationId?.city + ', ' + job.jobLocationId?.state}">Location</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag tag-blue" th:if="${job.jobType != null}" th:text="${job.jobType}">Full-time</span>
+                            <span class="tag tag-orange" th:if="${job.remote != null}" th:text="${job.remote}">Remote</span>
+                            <span class="tag tag-green" th:if="${job.salary != null && !job.salary.isEmpty()}" th:text="${job.salary}">$100k</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="job-date"><i class="far fa-clock me-1"></i> Recently posted</span>
+                            <span sec:authorize="hasAuthority('Recruiter')" style="font-size: 0.82rem; color: var(--text-muted);">
+                                <i class="fas fa-users me-1"></i> <span th:text="${job.totalCandidates}">0</span> applicants
+                            </span>
+                            <span class="btn-view" sec:authorize="hasAuthority('Job Seeker')">View</span>
+                        </div>
                     </div>
-                </a>
-            </th:block>
-        </div>
-    </article>
-</section>
+                </th:block>
+            </div>
+        </th:block>
 
-<script
-        type="text/javascript"
-        th:src="@{/webjars/jquery/jquery.min.js}"
-></script>
-<script
-        type="text/javascript"
-        th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"
-></script>
+        <!-- Empty State -->
+        <th:block th:if="${jobPost == null || jobPost.isEmpty()}">
+            <div class="card-custom">
+                <div class="empty-state">
+                    <div class="icon"><i class="fas fa-briefcase"></i></div>
+                    <h4 sec:authorize="hasAuthority('Recruiter')">No jobs posted yet</h4>
+                    <p sec:authorize="hasAuthority('Recruiter')">Create your first job posting to attract top talent.</p>
+                    <h4 sec:authorize="hasAuthority('Job Seeker')">No jobs available right now</h4>
+                    <p sec:authorize="hasAuthority('Job Seeker')">Check back soon for new opportunities.</p>
+                    <a th:href="@{/dashboard/add}" sec:authorize="hasAuthority('Recruiter')" class="btn-primary-custom mt-3" style="width: auto; display: inline-flex;">
+                        <i class="fas fa-plus"></i> Post Your First Job
+                    </a>
+                </div>
+            </div>
+        </th:block>
+    </main>
+</div>
+
+<script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script>
+// Smooth card entrance on scroll
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.job-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    observer.observe(card);
+});
+</script>
 </body>
 </html>

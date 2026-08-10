@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Profile - HotDevJobs</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="top-navbar">
+    <a th:href="@{/dashboard/}" class="brand" style="text-decoration: none;">hotdevjobs<span>.com</span></a>
+    <ul class="nav-links">
+        <li><a th:href="@{/dashboard/}"><i class="fas fa-search"></i> Find Jobs</a></li>
+        <li><a th:href="@{/saved-jobs/}"><i class="fas fa-bookmark"></i> Saved</a></li>
+        <li><a th:href="@{/job-seeker-profile/}" class="active"><i class="fas fa-user"></i> Profile</a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+    </div>
+</nav>
+
+<div style="max-width: 800px; margin: 2rem auto; padding: 0 1rem;">
+    <!-- Profile Banner -->
+    <div class="profile-banner">
+        <div class="avatar">
+            <span th:if="${profile.firstName != null}" th:text="${profile.firstName.substring(0,1)}">U</span>
+            <span th:unless="${profile.firstName != null}"><i class="fas fa-user"></i></span>
+        </div>
+        <div class="info">
+            <h3 th:if="${profile.firstName != null}" th:text="${profile.firstName + ' ' + profile.lastName}">Your Name</h3>
+            <h3 th:unless="${profile.firstName != null}">Complete Your Profile</h3>
+            <p th:if="${profile.city != null}"><i class="fas fa-map-marker-alt me-1"></i> <span th:text="${profile.city + ', ' + profile.state}">Location</span></p>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <form th:action="@{/job-seeker-profile/update}" method="post" enctype="multipart/form-data">
+        <div class="form-section">
+            <h5><i class="fas fa-user me-2" style="color: var(--accent);"></i>Personal Information</h5>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">First Name</label>
+                    <input type="text" class="form-control" name="firstName" th:value="${profile.firstName}" placeholder="John" required/>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Last Name</label>
+                    <input type="text" class="form-control" name="lastName" th:value="${profile.lastName}" placeholder="Doe" required/>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">City</label>
+                    <input type="text" class="form-control" name="city" th:value="${profile.city}" placeholder="New York" required/>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">State</label>
+                    <input type="text" class="form-control" name="state" th:value="${profile.state}" placeholder="NY" required/>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Country</label>
+                    <input type="text" class="form-control" name="country" th:value="${profile.country}" placeholder="USA" required/>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Work Authorization</label>
+                    <select class="form-control" name="workAuthorization">
+                        <option value="">Select...</option>
+                        <option th:selected="${profile.workAuthorization == 'US Citizen'}" value="US Citizen">US Citizen</option>
+                        <option th:selected="${profile.workAuthorization == 'Green Card'}" value="Green Card">Green Card</option>
+                        <option th:selected="${profile.workAuthorization == 'H1B Visa'}" value="H1B Visa">H1B Visa</option>
+                        <option th:selected="${profile.workAuthorization == 'OPT/CPT'}" value="OPT/CPT">OPT/CPT</option>
+                        <option th:selected="${profile.workAuthorization == 'Other'}" value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Employment Type</label>
+                    <select class="form-control" name="employmentType">
+                        <option value="">Select...</option>
+                        <option th:selected="${profile.employmentType == 'Full-time'}" value="Full-time">Full-time</option>
+                        <option th:selected="${profile.employmentType == 'Part-time'}" value="Part-time">Part-time</option>
+                        <option th:selected="${profile.employmentType == 'Contract'}" value="Contract">Contract</option>
+                        <option th:selected="${profile.employmentType == 'Freelance'}" value="Freelance">Freelance</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h5><i class="fas fa-paperclip me-2" style="color: var(--accent);"></i>Documents</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Profile Photo</label>
+                    <input type="file" class="form-control" name="photo" accept="image/*"/>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Resume (PDF)</label>
+                    <input type="file" class="form-control" name="resumeFile" accept=".pdf,.doc,.docx"/>
+                    <small th:if="${profile.resume != null}" style="color: var(--success); font-size: 0.82rem;" class="mt-1 d-block">
+                        <i class="fas fa-check-circle"></i> Resume uploaded
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h5><i class="fas fa-tools me-2" style="color: var(--accent);"></i>Skills</h5>
+            <div id="skills-container">
+                <th:block th:if="${profile.skills != null && !profile.skills.isEmpty()}">
+                    <th:block th:each="skill : ${profile.skills}">
+                        <div class="row mb-2">
+                            <div class="col-md-4"><input type="text" class="form-control" name="skillName" th:value="${skill.name}" placeholder="e.g. Java"/></div>
+                            <div class="col-md-4"><input type="text" class="form-control" name="skillLevel" th:value="${skill.experienceLevel}" placeholder="e.g. Expert"/></div>
+                            <div class="col-md-4"><input type="text" class="form-control" name="skillYears" th:value="${skill.yearsOfExperience}" placeholder="e.g. 5 years"/></div>
+                        </div>
+                    </th:block>
+                </th:block>
+                <div class="row mb-2">
+                    <div class="col-md-4"><input type="text" class="form-control" name="skillName" placeholder="Skill name"/></div>
+                    <div class="col-md-4"><input type="text" class="form-control" name="skillLevel" placeholder="Level"/></div>
+                    <div class="col-md-4"><input type="text" class="form-control" name="skillYears" placeholder="Years"/></div>
+                </div>
+            </div>
+            <button type="button" class="btn-outline-custom mt-2" style="font-size: 0.82rem; padding: 6px 12px;" onclick="addSkill()">
+                <i class="fas fa-plus me-1"></i> Add Skill
+            </button>
+        </div>
+
+        <button type="submit" class="btn-primary-custom" style="width: auto;">
+            <i class="fas fa-save"></i> Save Profile
+        </button>
+    </form>
+</div>
+
+<script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script>
+function addSkill() {
+    const c = document.getElementById('skills-container');
+    const row = document.createElement('div');
+    row.className = 'row mb-2';
+    row.innerHTML = '<div class="col-md-4"><input type="text" class="form-control" name="skillName" placeholder="Skill name"/></div><div class="col-md-4"><input type="text" class="form-control" name="skillLevel" placeholder="Level"/></div><div class="col-md-4"><input type="text" class="form-control" name="skillYears" placeholder="Years"/></div>';
+    c.appendChild(row);
+}
+</script>
+</body>
+</html>

@@ -1,119 +1,120 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.w3.org/1999/xhtml">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <link
-            th:rel="stylesheet"
-            th:href="@{/webjars/bootstrap/css/bootstrap.min.css} "
-    />
-    <link
-            rel="stylesheet"
-            type="text/css"
-            media="all"
-            th:href="@{/css/font-awesome.min.css}"
-    />
-    <link
-            rel="stylesheet"
-            type="text/css"
-            media="all"
-            th:href="@{/css/styles.css}"
-    />
-    <link
-            href="https://fonts.googleapis.com/css?family=Montserrat"
-            rel="stylesheet"
-    />
-    <meta charset="ISO-8859-1"/>
-    <title>Sign Up</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Register - HotDevJobs</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
-<section class="content hidden-overflow">
-    <div class="row">
-        <div class="col-6 coffee_mug_background">
-            <div class="logo_left mt-3 pt-4 ms-5 pl-5">
-                <h2 class="logo" style="color: white">
-                    hotdevjobs <span class="logo_com">.com</span>
-                </h2>
+<div class="auth-page">
+    <!-- Left Panel -->
+    <div class="auth-left">
+        <div class="brand">hotdevjobs<span>.com</span></div>
+        <h2>Start your journey today</h2>
+        <ul class="features">
+            <li><i class="fas fa-rocket"></i> Access thousands of job listings</li>
+            <li><i class="fas fa-user-tie"></i> Build your professional profile</li>
+            <li><i class="fas fa-handshake"></i> Connect directly with recruiters</li>
+            <li><i class="fas fa-star"></i> Get matched with perfect opportunities</li>
+        </ul>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="auth-right">
+        <div class="auth-form">
+            <h1>Create Account</h1>
+            <p class="subtitle">Join thousands of professionals finding their dream jobs</p>
+
+            <!-- Error Alert -->
+            <div th:if="${error}" class="alert alert-danger" role="alert" style="border-radius: 8px;">
+                <i class="fas fa-exclamation-circle me-2"></i><span th:text="${error}">Error</span>
             </div>
-        </div>
-        <div class="col-6">
-            <div class="top-margin">
-                <div>
-                    <div class="d-flex justify-content-center mb-4">
-                        <h1 class="heading_font font-weight-bold">
-                            Create User Account
-                        </h1>
-                    </div>
-                    <div class="myForm">
-                        <form
-                                th:action="@{/register/new}"
-                                th:object="${user}"
-                                method="post"
-                        >
-                            <div class="box-body bozero mx2p">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <input
-                                                    placeholder="Email"
-                                                    name="email"
-                                                    th:field="*{email}"
-                                                    type="email"
-                                                    style="width: 100%"
-                                                    class="form-control"
-                                                    required
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <input
-                                                    min="8"
-                                                    placeholder="Password"
-                                                    name="password"
-                                                    th:field="*{password}"
-                                                    type="password"
-                                                    class="form-control pwd"
-                                                    required
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12 form-group">
-                                        <select
-                                                required
-                                                class="form-control"
-                                                th:field="*{userTypeId}"
-                                        >
-                                            <th:block th:each="userType :${getAllTypes}">
-                                                <option
-                                                        th:text="${userType.userTypeName}"
-                                                        th:value="${userType.userTypeId}"
-                                                ></option>
-                                            </th:block>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="box-footer">
-                                <div class="row">
-                                    <div class="form-group mt-5 col-md-12">
-                                        <button type="submit" class="myBtn py-3">Save</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+
+            <form th:action="@{/register/new}" th:object="${user}" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" th:field="*{email}" class="form-control" placeholder="you@example.com" required/>
                 </div>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" name="password" th:field="*{password}" id="regPassword" class="form-control" placeholder="Minimum 8 characters" minlength="8" required oninput="checkStrength(this.value)" style="padding-right: 40px;"/>
+                        <button type="button" onclick="toggleRegPassword()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #a0aec0; cursor: pointer;">
+                            <i class="fas fa-eye" id="regEyeIcon"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar-custom mt-2" style="height: 4px;">
+                        <div class="fill" id="strengthBar" style="width: 0%; transition: width 0.3s, background 0.3s;"></div>
+                    </div>
+                    <small id="strengthText" style="font-size: 0.75rem; color: var(--text-muted);"></small>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">I am a...</label>
+                    <select class="form-control" th:field="*{userTypeId}" required>
+                        <th:block th:each="userType : ${getAllTypes}">
+                            <option th:text="${userType.userTypeName}" th:value="${userType.userTypeId}"></option>
+                        </th:block>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary-custom">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <p class="text-center mt-4" style="color: #718096; font-size: 0.9rem;">
+                Already have an account? <a th:href="@{/login}" style="color: var(--accent); font-weight: 600;">Sign in</a>
+            </p>
         </div>
     </div>
-</section>
-</body>
+</div>
 
 <script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
-<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script>
+function toggleRegPassword() {
+    const field = document.getElementById('regPassword');
+    const icon = document.getElementById('regEyeIcon');
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        field.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+}
 
+function checkStrength(password) {
+    const bar = document.getElementById('strengthBar');
+    const text = document.getElementById('strengthText');
+    let strength = 0;
+    if (password.length >= 8) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+    const levels = [
+        { width: '25%', color: '#e53e3e', text: 'Weak' },
+        { width: '50%', color: '#dd6b20', text: 'Fair' },
+        { width: '75%', color: '#d69e2e', text: 'Good' },
+        { width: '100%', color: '#38a169', text: 'Strong' }
+    ];
+
+    if (password.length === 0) {
+        bar.style.width = '0%';
+        text.textContent = '';
+        return;
+    }
+
+    const level = levels[Math.min(strength - 1, 3)] || levels[0];
+    bar.style.width = level.width;
+    bar.style.background = level.color;
+    text.textContent = level.text;
+    text.style.color = level.color;
+}
+</script>
+</body>
 </html>

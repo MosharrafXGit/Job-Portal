@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Error - HotDevJobs</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="error-page">
+    <div>
+        <div style="font-size: 5rem; color: #e2e8f0; margin-bottom: 1rem;">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h2 style="color: var(--primary); font-weight: 700; margin-bottom: 0.5rem;">Something went wrong</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;" th:text="${errorMessage != null} ? ${errorMessage} : 'An unexpected error occurred.'">Error</p>
+        <div class="d-flex gap-2 justify-content-center">
+            <a href="/dashboard/" class="btn-primary-custom" style="width: auto;"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="/" class="btn-secondary-custom"><i class="fas fa-arrow-left"></i> Home</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

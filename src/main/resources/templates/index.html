@@ -1,61 +1,65 @@
-
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Login HotDev Jobs</title>
-    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css} "/>
-    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/font-awesome.min.css}"/>
-    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/styles.css}"/>
-    <meta charset="ISO-8859-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotDevJobs - Find Your Dream Job</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="background">
-<nav class="main_div">
-    <div class="logo_left">
-        <label class="logo">
-            hotdevjobs
-        </label>
-        <label class="logo_com">
-            .com
-        </label>
-    </div>
-    <div class="logo_right">
-        <label class="Candidate_login_btn">
-            <a th:href="@{/login}">
-                Job Candidate Login
-            </a>
-            <a th:href="@{/register}">
-                /Register
-            </a>
-        </label>
-        <label class="Recruiter_login_btn">
-            <a th:href="@{/login}">
-                Recruiter Login
-            </a>
-            <a th:href="@{/register}">
-                /Register
-            </a>
+<body>
+<div class="landing-page">
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
 
-        </label>
-    </div>
-</nav>
-<form th:action="@{/global-search/}">
-    <div class="searchBox">
-        <div class="inner">
-
-            <input type="text" placeholder="Search for a job" name="job" th:value="${job}"/>
-            <input type="text" placeholder="Enter a location" name="location" th:value="${location}"/>
-            <button type="submit"><i class="fa fa-search"></i></button>
-
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="brand">hotdevjobs<span>.com</span></div>
+        <div class="nav-actions">
+            <a th:href="@{/login}" class="btn-login"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+            <a th:href="@{/register}" class="btn-signup"><i class="fas fa-rocket me-1"></i> Get Started</a>
         </div>
-    </div>
-</form>
-<footer>
-    <label class="copy-right">Copyright © hotdevjobs.com</label>
-</footer>
-</body>
+    </nav>
+
+    <!-- Hero -->
+    <section class="landing-hero">
+        <h1>Find Your Next <span class="highlight">Dream Job</span> Today</h1>
+        <p>Join thousands of professionals landing their ideal roles at top companies worldwide.</p>
+
+        <form th:action="@{/global-search/}" method="get" class="search-box">
+            <input type="text" name="job" placeholder="Job title, skill, or company" th:value="${job}"/>
+            <div class="divider"></div>
+            <input type="text" name="location" placeholder="City, state, or remote" th:value="${location}"/>
+            <button type="submit"><i class="fas fa-search"></i> Search</button>
+        </form>
+
+        <!-- Stats -->
+        <div class="landing-stats">
+            <div class="stat">
+                <div class="number">10K+</div>
+                <div class="label">Active Jobs</div>
+            </div>
+            <div class="stat">
+                <div class="number">5K+</div>
+                <div class="label">Companies</div>
+            </div>
+            <div class="stat">
+                <div class="number">50K+</div>
+                <div class="label">Job Seekers</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        &copy; 2024 HotDevJobs &mdash; Built with <i class="fas fa-heart" style="color: var(--accent);"></i> for developers
+    </footer>
+</div>
 
 <script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
-<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
-
+<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
 </html>
